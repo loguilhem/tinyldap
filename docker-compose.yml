@@ -1,12 +1,12 @@
+name: tinyldap
+
 services:
-  lldap:
+  tinyldap:
     image: lldap/lldap:stable
-    container_name: lldap
+    container_name: tinyldap
     restart: unless-stopped
     ports:
-      # Interface Web d'administration (limitée à localhost pour la sécurité)
       - "127.0.0.1:17170:17170"
-      # Port LDAP standard (exposé sur localhost pour tes tests d'apps locales)
       - "127.0.0.1:3890:3890"
     env_file:
       - .env
